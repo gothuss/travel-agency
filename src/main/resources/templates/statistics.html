@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('Статистика')}"></head>
+<body><header th:replace="~{layout :: nav}"></header>
+<main class="shell">
+  <div th:replace="~{layout :: messages}"></div>
+  <h1>Статистика</h1>
+  <dl class="stats">
+    <div class="panel"><dt>Пользователи</dt><dd th:text="${summary.users}"></dd></div>
+    <div class="panel"><dt>Туры в базе</dt><dd th:text="${summary.tours}"></dd></div>
+    <div class="panel"><dt>Всего заявок</dt><dd th:text="${summary.bookings}"></dd></div>
+    <div class="panel"><dt>На рассмотрении</dt><dd th:text="${summary.pending}"></dd></div>
+    <div class="panel"><dt>Подтверждено</dt><dd th:text="${summary.confirmed}"></dd></div>
+    <div class="panel"><dt>Среднее время до решения</dt><dd th:text="|${summary.minutes} мин|"></dd></div>
+  </dl>
+</main>
+</body>
+</html>
+

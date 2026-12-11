@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('Редактирование тура')}"></head>
+<body><header th:replace="~{layout :: nav}"></header>
+<main class="shell">
+  <div th:replace="~{layout :: messages}"></div>
+  <a class="back" th:href="@{/tours}">← Каталог туров</a>
+  <h1 th:text="${id == null ? 'Новый тур' : 'Редактирование тура'}"></h1>
+  <form class="panel editor stack" th:object="${form}" method="post"
+        th:action="${id == null} ? @{/staff/tours} : @{/staff/tours/{id}(id=${id})}">
+    <p class="problem" role="alert" th:each="err : ${#fields.globalErrors()}" th:text="${err}"></p>
+    <label>Название<input th:field="*{title}" maxlength="100" required></label><small class="field-error" th:errors="*{title}"></small>
+    <label>Направление<input th:field="*{destination}" maxlength="80" required></label><small class="field-error" th:errors="*{destination}"></small>
+    <label>Программа<textarea th:field="*{description}" maxlength="1000" rows="4" required></textarea></label><small class="field-error" th:errors="*{description}"></small>
+    <div class="editor-grid">
+      <label>Выезд<input type="date" th:field="*{departure}" required><small class="field-error" th:errors="*{departure}"></small></label>
+      <label>Ночей<input type="number" th:field="*{nights}" min="1" max="60" required><small class="field-error" th:errors="*{nights}"></small></label>
+      <label>Цена за человека, ₽<input type="number" th:field="*{price}" min="0.01" step="0.01" required><small class="field-error" th:errors="*{price}"></small></label>
+      <label>Мест<input type="number" th:field="*{capacity}" min="1" max="500" required><small class="field-error" th:errors="*{capacity}"></small></label>
+    </div>
+    <button type="submit">Сохранить тур</button>
+  </form>
+</main>
+</body>
+</html>
+

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('О туре')}"></head>
+<body><header th:replace="~{layout :: nav}"></header>
+<main class="shell">
+  <div th:replace="~{layout :: messages}"></div>
+  <a class="back" th:href="@{/tours}">← Каталог туров</a>
+  <div class="heading"><h1 th:text="${tour.title}"></h1></div>
+  <div class="detail">
+    <section class="panel">
+      <h2 th:text="${tour.destination}"></h2>
+      <p class="description" th:text="${tour.description}"></p>
+      <dl><dt>Дата выезда</dt><dd th:text="${#temporals.format(tour.departure, 'dd.MM.yyyy')}"></dd>
+        <dt>Продолжительность</dt><dd th:text="|${tour.nights} ноч.|"></dd>
+        <dt>Свободных мест</dt><dd th:text="${seats}"></dd></dl>
+    </section>
+    <section class="panel">
+      <p class="price" th:text="|${tour.price} ₽|"></p><p class="quiet">за одного человека</p>
+      <p th:if="${departed}">Дата выезда прошла.</p>
+      <form sec:authorize="hasRole('CLIENT')" th:if="${!departed and seats > 0}" class="stack booking-form"
+            method="post" th:action="@{/tours/{id}/apply(id=${tour.id})}">
+        <label>Путешественников<input type="number" name="travelers" min="1" th:max="${seats < 12 ? seats : 12}" value="1" required></label>
+        <button type="submit">Подать заявку</button>
+      </form>
+      <p th:if="${!departed and seats <= 0}">Свободных мест нет.</p>
+      <div sec:authorize="hasAnyRole('MANAGER','ADMIN')" class="stack">
+        <a class="button" th:href="@{/staff/tours/{id}/edit(id=${tour.id})}">Редактировать</a>
+        <form th:action="@{/staff/tours/{id}/delete(id=${tour.id})}" method="post">
+          <button class="danger" type="submit">Удалить тур</button>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
+

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('Мои заявки')}"></head>
+<body><header th:replace="~{layout :: nav}"></header>
+<main class="shell">
+  <div th:replace="~{layout :: messages}"></div>
+  <h1>Мои заявки</h1>
+  <div class="table-panel"><table>
+    <thead><tr><th>Номер</th><th>Тур</th><th>Мест</th><th>Сумма</th><th>Статус</th><th>Действие</th></tr></thead>
+    <tbody>
+    <tr th:if="${bookings.empty}"><td colspan="6" class="empty">Заявок пока нет. <a th:href="@{/tours}">Открыть каталог</a></td></tr>
+    <tr th:each="b : ${bookings}">
+      <td th:text="${b.id}"></td><td><a th:href="@{/tours/{id}(id=${b.tour.id})}" th:text="${b.tour.title}"></a></td>
+      <td th:text="${b.travelers}"></td><td th:text="|${b.total} ₽|"></td>
+      <td><span class="status" th:classappend="${#strings.toLowerCase(b.status.name())}" th:text="${b.status.label}"></span></td>
+      <td><form th:if="${b.status.name() == 'PENDING' || b.status.name() == 'CONFIRMED'}"
+          th:action="@{/my/bookings/{id}/cancel(id=${b.id})}" method="post"><button class="secondary">Отменить</button></form></td>
+    </tr>
+    </tbody>
+  </table></div>
+</main>
+</body>
+</html>
+

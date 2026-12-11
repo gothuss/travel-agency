@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('Ошибка')}"></head>
+<body><header th:replace="~{layout :: nav}"></header>
+<main class="shell">
+  <div th:replace="~{layout :: messages}"></div>
+  <section class="panel editor error">
+    <h1 th:text="${status == 403 ? 'Доступ ограничен' : status == 404 ? 'Страница не найдена' : 'Не удалось выполнить запрос'}"></h1>
+    <p th:text="${message == null || message.isBlank() ? 'Проверьте адрес или вернитесь в каталог.' : message}"></p>
+    <a class="button" th:href="@{/tours}">В каталог</a>
+  </section>
+</main>
+</body>
+</html>
+

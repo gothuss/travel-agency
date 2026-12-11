@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="|${title} · Маршрут|">Маршрут</title>
+  <link rel="stylesheet" th:href="@{/app.css}">
+</head>
+<body>
+<header th:fragment="nav" class="top">
+  <div class="shell top-inner">
+    <a class="brand" th:href="@{/tours}"><span class="brand-icon" aria-hidden="true">↗</span> Маршрут</a>
+    <nav sec:authorize="isAuthenticated()" aria-label="Основное меню">
+      <a th:href="@{/tours}">Туры</a>
+      <a sec:authorize="hasRole('CLIENT')" th:href="@{/my/bookings}">Мои заявки</a>
+      <a sec:authorize="hasAnyRole('MANAGER','ADMIN')" th:href="@{/staff/bookings}">Заявки</a>
+      <a sec:authorize="hasAnyRole('MANAGER','ADMIN')" th:href="@{/staff/statistics}">Статистика</a>
+      <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/users}">Пользователи</a>
+      <a th:href="@{/about}">Об авторе</a>
+    </nav>
+    <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+      <button class="secondary" type="submit">Выйти</button>
+    </form>
+  </div>
+</header>
+<div th:fragment="messages">
+  <p th:if="${notice != null}" th:text="${notice}" class="notice" role="status"></p>
+  <p th:if="${problem != null}" th:text="${problem}" class="problem" role="alert"></p>
+</div>
+</body></html>
+

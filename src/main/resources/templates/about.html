@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('Об авторе')}"></head>
+<body><header th:replace="~{layout :: nav}"></header>
+<main class="shell">
+  <div th:replace="~{layout :: messages}"></div>
+  <h1>Об авторе</h1>
+  <section class="panel editor">
+    <h2>Дятлов Максим Сергеевич</h2>
+    <p>Финансовый университет при Правительстве Российской Федерации · ТРПО24-1</p>
+    <p>Курсовая работа по дисциплине «Современные технологии программирования».</p>
+    <dl><dt>Тема</dt><dd>Информационно-справочная система туристического агентства</dd>
+      <dt>Технологии проекта</dt><dd>Java, Spring Boot, Thymeleaf, JPA и PostgreSQL</dd>
+      <dt>Опыт работы с технологиями</dt>
+      <dd th:text="${!experience.isBlank() ? experience : 'В рамках проекта — работа с веб-формами Thymeleaf, хранением данных через JPA и проверкой заявок автоматическими тестами.'}"></dd>
+      <dt>Начало работы</dt><dd>11 декабря 2026 года</dd>
+      <dt>Завершение разработки</dt>
+      <dd th:text="${!finished.isBlank() ? finished : '11 декабря 2026 года'}"></dd>
+      <dt>Контакт</dt>
+      <dd th:if="${contact.isBlank()}"><a href="https://github.com/gothuss">GitHub · gothuss</a></dd>
+      <dd th:unless="${contact.isBlank()}" th:text="${contact}"></dd>
+    </dl>
+  </section>
+</main>
+</body>
+</html>
+

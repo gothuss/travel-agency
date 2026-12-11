@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('Заявки клиентов')}"></head>
+<body><header th:replace="~{layout :: nav}"></header>
+<main class="shell">
+  <div th:replace="~{layout :: messages}"></div>
+  <h1>Заявки клиентов</h1>
+  <form class="panel filters compact" method="get" th:action="@{/staff/bookings}">
+    <label>Статус<select name="status">
+      <option value="">Все заявки</option><option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}" th:selected="${s == status}"></option>
+    </select></label><button type="submit">Показать</button>
+  </form>
+  <div class="table-panel"><table>
+    <thead><tr><th>Номер</th><th>Клиент</th><th>Тур</th><th>Мест</th><th>Сумма</th><th>Статус</th><th>Решение</th></tr></thead>
+    <tbody>
+    <tr th:if="${bookings.empty}"><td colspan="7" class="empty">Подходящих заявок нет.</td></tr>
+    <tr th:each="b : ${bookings}">
+      <td th:text="${b.id}"></td><td th:text="${b.account.displayName}"></td>
+      <td><a th:href="@{/tours/{id}(id=${b.tour.id})}" th:text="${b.tour.title}"></a></td>
+      <td th:text="${b.travelers}"></td><td th:text="|${b.total} ₽|"></td>
+      <td><span class="status" th:classappend="${#strings.toLowerCase(b.status.name())}" th:text="${b.status.label}"></span></td>
+      <td><form class="actions" th:if="${b.status.name() == 'PENDING'}"
+          th:action="@{/staff/bookings/{id}/decision(id=${b.id})}" method="post">
+        <button name="decision" value="CONFIRMED">Подтвердить</button>
+        <button class="secondary" name="decision" value="REJECTED">Отклонить</button>
+      </form></td>
+    </tr>
+    </tbody>
+  </table></div>
+</main>
+</body>
+</html>
+

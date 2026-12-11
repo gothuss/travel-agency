@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('Каталог туров')}"></head>
+<body><header th:replace="~{layout :: nav}"></header>
+<main class="shell">
+  <div th:replace="~{layout :: messages}"></div>
+  <div class="heading">
+    <h1>Каталог туров</h1>
+    <a class="button" sec:authorize="hasAnyRole('MANAGER','ADMIN')" th:href="@{/staff/tours/new}">Добавить тур</a>
+  </div>
+  <form class="panel filters" method="get" th:action="@{/tours}">
+    <label>Название или направление<input name="q" placeholder="Например, Казань" maxlength="100" th:value="${q}"></label>
+    <label>Выезд от<input name="from" type="date" th:value="${from}"></label>
+    <label>Цена до, ₽<input name="budget" type="number" min="0" step="0.01" th:value="${budget}"></label>
+    <label>Сортировка<select name="sort">
+      <option value="date" th:selected="${sort == 'date'}">По дате выезда</option>
+      <option value="price" th:selected="${sort == 'price'}">Сначала дешевле</option>
+      <option value="title" th:selected="${sort == 'title'}">По названию</option>
+    </select></label>
+    <button type="submit">Найти</button>
+    <a th:href="@{/tours}" class="quiet">Сбросить</a>
+  </form>
+  <div class="table-panel">
+    <table>
+      <thead><tr><th>Тур</th><th>Направление</th><th>Выезд</th><th>Ночей</th><th>Цена за человека</th></tr></thead>
+      <tbody>
+        <tr th:if="${tours.empty}"><td colspan="5" class="empty">По выбранным условиям туров нет.</td></tr>
+        <tr th:each="tour : ${tours}">
+          <td><a th:href="@{/tours/{id}(id=${tour.id})}" th:text="${tour.title}"></a></td>
+          <td th:text="${tour.destination}"></td>
+          <td th:text="${#temporals.format(tour.departure, 'dd.MM.yyyy')}"></td>
+          <td th:text="${tour.nights}"></td>
+          <td th:text="|${tour.price} ₽|"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>
+

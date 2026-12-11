@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('Регистрация')}"></head>
+<body><header th:replace="~{layout :: nav}"></header>
+<main class="shell">
+  <div th:replace="~{layout :: messages}"></div>
+  <section class="panel auth">
+    <h1>Регистрация</h1>
+    <form class="stack" method="post" th:action="@{/register}" th:object="${form}">
+      <p class="problem" role="alert" th:each="err : ${#fields.globalErrors()}" th:text="${err}"></p>
+      <label>Имя<input th:field="*{displayName}" maxlength="100" required autocomplete="name"></label>
+      <small class="field-error" th:errors="*{displayName}"></small>
+      <label>Логин<input th:field="*{login}" maxlength="40" required autocomplete="username"></label>
+      <small class="field-error" th:errors="*{login}"></small>
+      <label>Пароль<input name="password" type="password" minlength="8" maxlength="64" required autocomplete="new-password"></label>
+      <small class="field-error" th:errors="*{password}"></small>
+      <button type="submit">Создать аккаунт</button>
+    </form>
+    <p><a th:href="@{/login}">Войти в существующий аккаунт</a></p>
+  </section>
+</main>
+</body>
+</html>
+

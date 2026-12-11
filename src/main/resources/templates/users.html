@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('Пользователи')}"></head>
+<body><header th:replace="~{layout :: nav}"></header>
+<main class="shell">
+  <div th:replace="~{layout :: messages}"></div>
+  <h1>Пользователи</h1>
+  <div class="table-panel"><table>
+    <thead><tr><th>Имя</th><th>Логин</th><th>Роль</th><th>Изменить роль</th></tr></thead>
+    <tbody><tr th:each="u : ${users}">
+      <td th:text="${u.displayName}"></td><td th:text="${u.login}"></td><td th:text="${u.role.label}"></td>
+      <td><form th:unless="${u.login == #authentication.name}" class="actions"
+                th:action="@{/admin/users/{id}/role(id=${u.id})}" method="post">
+        <select name="role" aria-label="Новая роль"><option th:each="r : ${roles}" th:value="${r}" th:text="${r.label}" th:selected="${r == u.role}"></option></select>
+        <button type="submit">Сохранить</button>
+      </form></td>
+    </tr></tbody>
+  </table></div>
+</main>
+</body>
+</html>
+

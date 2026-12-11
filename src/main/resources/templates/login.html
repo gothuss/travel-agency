@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('Вход')}"></head>
+<body><header th:replace="~{layout :: nav}"></header>
+<main class="shell">
+  <div th:replace="~{layout :: messages}"></div>
+  <section class="panel auth">
+    <h1>Вход в агентство</h1>
+    <p th:if="${param.error}" class="problem" role="alert">Проверьте логин и пароль.</p>
+    <p th:if="${param.logout}" class="notice" role="status">Вы вышли из системы.</p>
+    <form class="stack" method="post" th:action="@{/login}">
+      <label>Логин<input name="username" required autocomplete="username"></label>
+      <label>Пароль<input name="password" type="password" required autocomplete="current-password"></label>
+      <button type="submit">Войти</button>
+    </form>
+    <p>Первый визит? <a th:href="@{/register}">Зарегистрироваться</a></p>
+  </section>
+</main>
+</body>
+</html>
+
